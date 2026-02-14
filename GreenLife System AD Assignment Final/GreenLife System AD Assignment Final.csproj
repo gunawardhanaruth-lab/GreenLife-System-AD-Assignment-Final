@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{9A9C7727-63E0-46E4-9FE6-5EAE8F4E5A06}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>GreenLife_System_AD_Assignment_Final</RootNamespace>
+    <AssemblyName>GreenLife System AD Assignment Final</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Admin.cs" />
+    <Compile Include="CartItem1.cs" />
+    <Compile Include="Customer.cs" />
+    <Compile Include="Form1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form1.Designer.cs">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmAdminDashboard.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmAdminDashboard.Designer.cs">
+      <DependentUpon>FrmAdminDashboard.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmAdminLogin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmAdminLogin.Designer.cs">
+      <DependentUpon>FrmAdminLogin.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmCart.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmCart.Designer.cs">
+      <DependentUpon>FrmCart.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmCustomerHomePage.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmCustomerHomePage.Designer.cs">
+      <DependentUpon>FrmCustomerHomePage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmCustomerLogin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmCustomerLogin.Designer.cs">
+      <DependentUpon>FrmCustomerLogin.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmCustomerManage.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmCustomerManage.Designer.cs">
+      <DependentUpon>FrmCustomerManage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmCustomerProfile.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmCustomerProfile.Designer.cs">
+      <DependentUpon>FrmCustomerProfile.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmCustomerRegister.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmCustomerRegister.Designer.cs">
+      <DependentUpon>FrmCustomerRegister.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmLowStock.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmLowStock.Designer.cs">
+      <DependentUpon>FrmLowStock.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmOrderManage.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmOrderManage.Designer.cs">
+      <DependentUpon>FrmOrderManage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmOrderTracking.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmOrderTracking.Designer.cs">
+      <DependentUpon>FrmOrderTracking.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmProductManage.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmProductManage.Designer.cs">
+      <DependentUpon>FrmProductManage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmProductReview2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmProductReview2.Designer.cs">
+      <DependentUpon>FrmProductReview2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmReport.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmReport.Designer.cs">
+      <DependentUpon>FrmReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmRoleSelect.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmRoleSelect.Designer.cs">
+      <DependentUpon>FrmRoleSelect.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Session.cs" />
+    <Compile Include="User.cs" />
+    <EmbeddedResource Include="Form1.resx">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmAdminDashboard.resx">
+      <DependentUpon>FrmAdminDashboard.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmAdminLogin.resx">
+      <DependentUpon>FrmAdminLogin.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmCart.resx">
+      <DependentUpon>FrmCart.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmCustomerHomePage.resx">
+      <DependentUpon>FrmCustomerHomePage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmCustomerLogin.resx">
+      <DependentUpon>FrmCustomerLogin.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmCustomerManage.resx">
+      <DependentUpon>FrmCustomerManage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmCustomerProfile.resx">
+      <DependentUpon>FrmCustomerProfile.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmCustomerRegister.resx">
+      <DependentUpon>FrmCustomerRegister.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmLowStock.resx">
+      <DependentUpon>FrmLowStock.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmOrderManage.resx">
+      <DependentUpon>FrmOrderManage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmOrderTracking.resx">
+      <DependentUpon>FrmOrderTracking.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmProductManage.resx">
+      <DependentUpon>FrmProductManage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmProductReview2.resx">
+      <DependentUpon>FrmProductReview2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmReport.resx">
+      <DependentUpon>FrmReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmRoleSelect.resx">
+      <DependentUpon>FrmRoleSelect.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

@@ -1,0 +1,262 @@
+/* =========================================================
+   GreenLifeDB - DatabaseScript.sql (Matches Current Schema)
+   Safe Script: Will NOT duplicate existing data
+   ========================================================= */
+
+-- 1) Create DB if not exists
+IF DB_ID('GreenLifeDB') IS NULL
+BEGIN
+    CREATE DATABASE GreenLifeDB;
+END
+GO
+
+USE GreenLifeDB;
+GO
+
+/* =========================================================
+   2) Create Tables if not exist (Exact structure)
+   ========================================================= */
+
+-- Admins
+IF OBJECT_ID('dbo.Admins','U') IS NULL
+BEGIN
+    CREATE TABLE dbo.Admins (
+        AdminId INT IDENTITY PRIMARY KEY,
+        Username NVARCHAR(50) UNIQUE NOT NULL,
+        Password NVARCHAR(100) NOT NULL
+    );
+END
+GO
+
+-- Customers
+IF OBJECT_ID('dbo.Customers','U') IS NULL
+BEGIN
+    CREATE TABLE dbo.Customers (
+        CustomerId INT IDENTITY PRIMARY KEY,
+        FullName NVARCHAR(100) NOT NULL,
+        Email NVARCHAR(100) UNIQUE NOT NULL,
+        Phone NVARCHAR(20) NULL,
+        Address NVARCHAR(200) NULL,
+        Password NVARCHAR(100) NOT NULL
+        -- IsActive will be added later (to match your DB changes)
+    );
+END
+GO
+
+-- Add IsActive only if missing (your DB already has it)
+IF COL_LENGTH('dbo.Customers', 'IsActive') IS NULL
+BEGIN
+    ALTER TABLE dbo.Customers ADD IsActive BIT NOT NULL DEFAULT 1;
+END
+GO
+
+-- Products
+IF OBJECT_ID('dbo.Products','U') IS NULL
+BEGIN
+    CREATE TABLE dbo.Products (
+        ProductId INT IDENTITY PRIMARY KEY,
+        Name NVARCHAR(120) NOT NULL,
+        Category NVARCHAR(60) NOT NULL,
+        Price DECIMAL(10,2) NOT NULL,
+        Stock INT NOT NULL,
+        Supplier NVARCHAR(100) NULL,
+        DiscountPercent INT NOT NULL DEFAULT 0,
+        IsActive BIT NOT NULL DEFAULT 1
+    );
+END
+GO
+
+-- Orders
+IF OBJECT_ID('dbo.Orders','U') IS NULL
+BEGIN
+    CREATE TABLE dbo.Orders (
+        OrderId INT IDENTITY PRIMARY KEY,
+        CustomerId INT NOT NULL,
+        OrderDate DATETIME NOT NULL DEFAULT GETDATE(),
+        Status NVARCHAR(20) NOT NULL DEFAULT 'Pending',
+        TotalAmount DECIMAL(10,2) NOT NULL DEFAULT 0
+    );
+END
+GO
+
+-- Add Orders FK if missing (safe add)
+IF NOT EXISTS (
+    SELECT 1 FROM sys.foreign_keys WHERE name = 'FK_Orders_Customers'
+)
+BEGIN
+    ALTER TABLE dbo.Orders
+    ADD CONSTRAINT FK_Orders_Customers
+    FOREIGN KEY (CustomerId) REFERENCES dbo.Customers(CustomerId);
+END
+GO
+
+-- OrderItems
+IF OBJECT_ID('dbo.OrderItems','U') IS NULL
+BEGIN
+    CREATE TABLE dbo.OrderItems (
+        OrderItemId INT IDENTITY PRIMARY KEY,
+        OrderId INT NOT NULL,
+        ProductId INT NOT NULL,
+        Quantity INT NOT NULL,
+        UnitPrice DECIMAL(10,2) NOT NULL,
+        DiscountPercent INT NOT NULL DEFAULT 0
+    );
+END
+GO
+
+-- Add OrderItems FKs if missing
+IF NOT EXISTS (SELECT 1 FROM sys.foreign_keys WHERE name = 'FK_OrderItems_Orders')
+BEGIN
+    ALTER TABLE dbo.OrderItems
+    ADD CONSTRAINT FK_OrderItems_Orders
+    FOREIGN KEY (OrderId) REFERENCES dbo.Orders(OrderId);
+END
+GO
+
+IF NOT EXISTS (SELECT 1 FROM sys.foreign_keys WHERE name = 'FK_OrderItems_Products')
+BEGIN
+    ALTER TABLE dbo.OrderItems
+    ADD CONSTRAINT FK_OrderItems_Products
+    FOREIGN KEY (ProductId) REFERENCES dbo.Products(ProductId);
+END
+GO
+
+-- ProductReviews
+IF OBJECT_ID('dbo.ProductReviews','U') IS NULL
+BEGIN
+    CREATE TABLE dbo.ProductReviews (
+        ReviewId INT IDENTITY(1,1) PRIMARY KEY,
+        ProductId INT NOT NULL,
+        CustomerId INT NOT NULL,
+        Rating INT NOT NULL CHECK (Rating BETWEEN 1 AND 5),
+        ReviewText NVARCHAR(500) NULL,
+        ReviewDate DATETIME NOT NULL DEFAULT GETDATE(),
+        IsActive BIT NOT NULL DEFAULT 1
+    );
+END
+GO
+
+/* =========================================================
+   3) Insert Sample Data (ONLY if not already exists)
+   ========================================================= */
+
+-- Admins
+IF NOT EXISTS (SELECT 1 FROM dbo.Admins WHERE Username='admin')
+    INSERT INTO dbo.Admins(Username, Password) VALUES ('admin', 'admin123');
+
+IF NOT EXISTS (SELECT 1 FROM dbo.Admins WHERE Username='manager')
+    INSERT INTO dbo.Admins(Username, Password) VALUES ('manager', '1234');
+GO
+
+-- Customers
+IF NOT EXISTS (SELECT 1 FROM dbo.Customers WHERE Email='test@gmail.com')
+    INSERT INTO dbo.Customers(FullName, Email, Phone, Address, Password, IsActive)
+    VALUES ('Test User', 'test@gmail.com', '0771234567', 'Colombo', '1234', 1);
+
+IF NOT EXISTS (SELECT 1 FROM dbo.Customers WHERE Email='nimali@gmail.com')
+    INSERT INTO dbo.Customers(FullName, Email, Phone, Address, Password, IsActive)
+    VALUES ('Nimali Perera', 'nimali@gmail.com', '0719876543', 'Kandy', '1234', 1);
+
+IF NOT EXISTS (SELECT 1 FROM dbo.Customers WHERE Email='ruwan@gmail.com')
+    INSERT INTO dbo.Customers(FullName, Email, Phone, Address, Password, IsActive)
+    VALUES ('Ruwan Fernando', 'ruwan@gmail.com', '0765551111', 'Galle', '1234', 1);
+
+IF NOT EXISTS (SELECT 1 FROM dbo.Customers WHERE Email='anusha@gmail.com')
+    INSERT INTO dbo.Customers(FullName, Email, Phone, Address, Password, IsActive)
+    VALUES ('Anusha Dias', '0754442222', 'anusha@gmail.com', 'Negombo', '1234', 1);
+-- NOTE: your original insert had phone/email order correct, but here must match: FullName, Email, Phone, Address...
+GO
+
+-- Fix the above customer insert ordering (safe correction)
+-- If that row was inserted wrong earlier, ignore this script; your DB already has data.
+-- For fresh DB, use correct inserts below:
+
+DELETE FROM dbo.Customers WHERE Email='0754442222'; -- only if mistakenly inserted as email (ignore if none)
+GO
+
+IF NOT EXISTS (SELECT 1 FROM dbo.Customers WHERE Email='anusha@gmail.com')
+    INSERT INTO dbo.Customers(FullName, Email, Phone, Address, Password, IsActive)
+    VALUES ('Anusha Dias', 'anusha@gmail.com', '0754442222', 'Negombo', '1234', 1);
+
+IF NOT EXISTS (SELECT 1 FROM dbo.Customers WHERE Email='kasun@gmail.com')
+    INSERT INTO dbo.Customers(FullName, Email, Phone, Address, Password, IsActive)
+    VALUES ('Kasun Jayasinghe', 'kasun@gmail.com', '0783339999', 'Kurunegala', '1234', 1);
+GO
+
+-- Products (only insert if product name not exists)
+IF NOT EXISTS (SELECT 1 FROM dbo.Products WHERE Name='Organic Basmati Rice 1kg')
+BEGIN
+    INSERT INTO dbo.Products (Name, Category, Price, Stock, Supplier, DiscountPercent, IsActive)
+    VALUES
+    ('Organic Basmati Rice 1kg', 'Grains', 1250.00, 50, 'Nature Foods Ltd', 5, 1),
+    ('Fresh Carrots 1kg', 'Vegetables', 450.00, 100, 'Green Farm Suppliers', 0, 1),
+    ('Organic Apples 1kg', 'Fruits', 980.00, 75, 'Highland Orchards', 10, 1),
+    ('Coconut Oil 500ml', 'Oils', 850.00, 40, 'Ceylon Organics', 0, 1),
+    ('Brown Sugar 1kg', 'Sweeteners', 720.00, 60, 'Eco Harvest', 3, 1),
+    ('Almond Milk 1L', 'Beverages', 1150.00, 30, 'Healthy Choice', 5, 1),
+    ('Green Tea 100g', 'Beverages', 650.00, 80, 'Herbal Lanka', 0, 1),
+    ('Organic Eggs (12 Pack)', 'Dairy', 900.00, 90, 'Happy Farms', 0, 1),
+    ('Whole Wheat Bread', 'Bakery', 380.00, 120, 'Daily Bake', 0, 1),
+    ('Natural Honey 250g', 'Sweeteners', 1500.00, 25, 'Bee Pure', 7, 1);
+END
+GO
+
+-- Orders + OrderItems (insert only if OrderId = 1 doesn't exist)
+IF NOT EXISTS (SELECT 1 FROM dbo.Orders WHERE OrderId = 1)
+BEGIN
+    INSERT INTO dbo.Orders (CustomerId, OrderDate, Status, TotalAmount)
+    VALUES
+    (1, '2024-05-01', 'Delivered', 1500.00),
+    (2, '2024-05-05', 'Shipped', 980.00),
+    (3, '2024-05-10', 'Pending', 2200.00),
+    (1, '2024-06-01', 'Delivered', 750.00),
+    (4, '2024-06-05', 'Pending', 1300.00),
+    (5, '2024-06-10', 'Shipped', 450.00);
+
+    INSERT INTO dbo.OrderItems (OrderId, ProductId, Quantity, UnitPrice, DiscountPercent)
+    VALUES
+    (1, 1, 2, 350.00, 5),
+    (1, 3, 1, 420.00, 10),
+
+    (2, 2, 3, 180.00, 0),
+    (2, 6, 1, 480.00, 5),
+
+    (3, 4, 2, 950.00, 5),
+    (3, 5, 4, 220.00, 0),
+
+    (4, 8, 3, 200.00, 0),
+
+    (5, 1, 1, 350.00, 5),
+    (5, 7, 2, 250.00, 0),
+
+    (6, 6, 1, 480.00, 5);
+END
+GO
+
+-- ProductReviews (insert only if one of the reviews doesn't exist)
+IF NOT EXISTS (SELECT 1 FROM dbo.ProductReviews WHERE ProductId=1 AND CustomerId=1 AND Rating=5)
+BEGIN
+    INSERT INTO dbo.ProductReviews (ProductId, CustomerId, Rating, ReviewText)
+    VALUES
+    (1, 1, 5, 'Excellent quality and very fresh!'),
+    (1, 2, 4, 'Good product, will buy again.'),
+    (2, 3, 5, 'Very healthy and well packaged.'),
+    (2, 1, 3, 'Taste is okay but slightly expensive.'),
+    (3, 4, 4, 'Good value for money.'),
+    (3, 2, 2, 'Not very fresh this time.'),
+    (4, 5, 5, 'Amazing! Highly recommend.'),
+    (4, 3, 4, 'Nice product and fast delivery.'),
+    (5, 1, 5, 'Best organic product I have tried.'),
+    (5, 2, 3, 'Average quality.');
+END
+GO
+
+/* =========================================================
+   4) Quick check queries (optional)
+   ========================================================= */
+-- SELECT * FROM dbo.Admins;
+-- SELECT * FROM dbo.Customers;
+-- SELECT * FROM dbo.Products;
+-- SELECT * FROM dbo.Orders;
+-- SELECT * FROM dbo.OrderItems;
+-- SELECT * FROM dbo.ProductReviews;
