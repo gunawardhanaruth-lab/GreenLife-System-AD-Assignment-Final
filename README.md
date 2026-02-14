@@ -91,5 +91,5 @@ Version control using GitHub
 
 Author
 
-Ruth Gunaeardhana
+Ruth Gunawardhana
 Undergraduate – Software Developer
